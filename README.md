@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ネストホテル松山 館内案内サイト
 
-## Getting Started
+[ネストホテル松山 公式サイト](https://www.nesthotel.co.jp/matsuyama/) をベースに、[ドーミーイン青森 館内案内](https://hotel-dormy-aomori.vercel.app) と同じ構成の館内案内 Web アプリです。
 
-First, run the development server:
+## ホテル情報
+
+- **名称**: ネストホテル松山 / nest HOTEL Matsuyama
+- **住所**: 〒790-0002 愛媛県松山市二番町1丁目7番1号
+- **電話**: 089-945-8111
+
+## 技術スタック
+
+- **フロント**: Next.js 16（App Router）+ TypeScript + Tailwind CSS
+- **バックエンド**: [Convex](https://convex.dev)
+
+## セットアップ
+
+```bash
+npm install
+```
+
+**ターミナルを2つ使います**（1つにまとめて貼り付けないでください。`#` 以降はコメントのため zsh でエラーになります）。
+
+ターミナル1（Convex・任意。チャット機能に必要）:
+
+```bash
+npm run convex:dev
+```
+
+ターミナル2（Next.js・必須）:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで http://localhost:3000 を開きます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 接続できないとき（ERR_CONNECTION_REFUSED）
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`npm run dev` が止まっている状態です。
 
-## Learn More
+```bash
+npm run dev
+# または
+npm run dev:check
+```
 
-To learn more about Next.js, take a look at the following resources:
+**自動起動（推奨）**: Cursor / VS Code でこのフォルダを開くと `npm run dev` が走ります。初回は「自動タスクを許可しますか？」→ **許可** を選んでください（`.vscode/tasks.json`）。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Convex シード（任意）:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run convex:seed
+```
 
-## Deploy on Vercel
+## 画像の追加
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| パス | 内容 |
+|------|------|
+| `public/logo/nest-hotel.svg` | ロゴ（公式ロゴに差し替え可） |
+| `public/images/hero/hero-1.jpg` 〜 `hero-4.jpg` | トップスライド |
+| `public/images/coupon/restaurant-1.jpg` 〜 `3.jpg` | クーポン店舗 |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 主なページ
+
+- `/` — 館内案内トップ
+- `/coupon` — 周辺飲食店クーポン（内容は編集可能）
+
+設定の中心は `src/lib/static-data.ts` です。
